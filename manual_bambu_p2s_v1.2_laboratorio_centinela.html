@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual de Operación — Impresión de copas con Bambu Lab P2S | Minera Centinela</title>
+<style>
+  :root {
+    --navy: #0f1923;
+    --navy2: #162030;
+    --navy3: #1e2d3d;
+    --panel: #243447;
+    --border: #2e4158;
+    --amber: #f5a623;
+    --amber2: #fbbf24;
+    --amber-dim: rgba(245,166,35,0.12);
+    --teal: #0fb8a0;
+    --teal-dim: rgba(15,184,160,0.12);
+    --red: #e85d4a;
+    --red-dim: rgba(232,93,74,0.12);
+    --green: #42b883;
+    --green-dim: rgba(66,184,131,0.12);
+    --blue: #4a9eff;
+    --blue-dim: rgba(74,158,255,0.12);
+    --text: #cdd6e8;
+    --text2: #8ba0b8;
+    --text3: #5a7290;
+    --white: #e8edf5;
+    --mono: 'Courier New', 'Consolas', monospace;
+    --sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --centinela: #1a6fa8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--navy);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.65;
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* SIDEBAR */
+  #sidebar {
+    width: 270px;
+    min-width: 270px;
+    background: var(--navy2);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+
+  .sidebar-header {
+    padding: 20px 18px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Centinela Logo SVG inline */
+  .centinela-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sidebar-title-block { }
+
+  .sidebar-header h1 {
+    font-size: 12px;
+    font-family: var(--mono);
+    color: var(--amber);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+
+  .sidebar-header .sidebar-subtitle {
+    font-size: 11px;
+    color: var(--text2);
+    font-family: var(--sans);
+    line-height: 1.4;
+  }
+
+  .nav-section-label {
+    font-size: 10px;
+    color: var(--text3);
+    font-family: var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 14px 20px 6px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 20px;
+    cursor: pointer;
+    border-left: 2px solid transparent;
+    transition: all 0.15s;
+    font-size: 13.5px;
+    color: var(--text2);
+    text-decoration: none;
+  }
+
+  .nav-item:hover { background: var(--amber-dim); color: var(--amber); border-left-color: var(--amber); }
+  .nav-item.active { background: var(--amber-dim); color: var(--amber); border-left-color: var(--amber); font-weight: 500; }
+
+  .nav-num { font-family: var(--mono); font-size: 11px; color: var(--text3); min-width: 20px; }
+  .nav-item.active .nav-num { color: var(--amber); }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding: 14px 18px;
+    border-top: 1px solid var(--border);
+    font-size: 10.5px;
+    color: var(--text3);
+    font-family: var(--mono);
+    line-height: 1.6;
+  }
+
+  /* MAIN */
+  #main { flex: 1; overflow-y: auto; padding: 40px 48px 80px; max-width: 860px; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .section-tag { font-family: var(--mono); font-size: 11px; color: var(--amber); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
+
+  h2 { font-size: 26px; font-weight: 700; color: var(--white); margin-bottom: 6px; letter-spacing: -0.3px; }
+  h3 { font-size: 16px; font-weight: 600; color: var(--white); margin: 28px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+
+  .subtitle { font-size: 14px; color: var(--text2); margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+
+  p { margin-bottom: 12px; color: var(--text); }
+
+  /* CARDS */
+  .card { background: var(--navy2); border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; margin-bottom: 14px; }
+  .card-amber { border-left: 3px solid var(--amber); }
+  .card-red   { border-left: 3px solid var(--red); }
+  .card-green { border-left: 3px solid var(--green); }
+  .card-blue  { border-left: 3px solid var(--blue); }
+  .card-teal  { border-left: 3px solid var(--teal); }
+  .card-purple { border-left: 3px solid #9b59b6; }
+
+  .card-title { font-size: 13px; font-weight: 600; color: var(--white); margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+
+  /* DUMMIES BOX */
+  .dummies-box {
+    background: linear-gradient(135deg, rgba(245,166,35,0.07) 0%, rgba(15,184,160,0.07) 100%);
+    border: 1px solid rgba(245,166,35,0.25);
+    border-radius: 12px;
+    padding: 24px 26px;
+    margin-bottom: 28px;
+  }
+
+  .dummies-box h3 { border: none; margin-top: 0; padding-bottom: 0; font-size: 17px; color: var(--amber); }
+  .dummies-box p { color: var(--text); font-size: 14px; }
+
+  .analogy-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 16px 0; }
+  .analogy-item { background: var(--panel); border-radius: 8px; padding: 12px; text-align: center; border: 1px solid var(--border); }
+  .analogy-icon { font-size: 22px; margin-bottom: 6px; display: block; }
+  .analogy-label { font-size: 11px; color: var(--text3); font-family: var(--mono); }
+  .analogy-val { font-size: 12px; color: var(--text2); margin-top: 3px; }
+
+  /* INFOBOXES */
+  .infobox { border-radius: 8px; padding: 12px 16px; margin: 16px 0; font-size: 13.5px; }
+  .infobox-warn   { background: rgba(245,166,35,0.1);  border: 1px solid rgba(245,166,35,0.3);  color: #f5c96a; }
+  .infobox-danger { background: rgba(232,93,74,0.1);   border: 1px solid rgba(232,93,74,0.3);   color: #f5887a; }
+  .infobox-ok     { background: rgba(66,184,131,0.1);  border: 1px solid rgba(66,184,131,0.3);  color: #7fd4ab; }
+  .infobox-info   { background: rgba(74,158,255,0.1);  border: 1px solid rgba(74,158,255,0.3);  color: #82b8ff; }
+  .infobox-icon   { font-size: 15px; margin-right: 6px; }
+
+  /* TABLES */
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; }
+  th { background: var(--panel); color: var(--amber); font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+  td { padding: 9px 14px; border-bottom: 1px solid var(--border); color: var(--text); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* STEPS */
+  .steps { counter-reset: step; }
+  .step { display: flex; gap: 18px; margin-bottom: 20px; position: relative; }
+  .step::after { content: ''; position: absolute; left: 18px; top: 38px; bottom: -20px; width: 1px; background: var(--border); }
+  .step:last-child::after { display: none; }
+  .step-num { width: 36px; height: 36px; min-width: 36px; background: var(--panel); border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--amber); }
+  .step-body { flex: 1; padding-top: 6px; }
+  .step-title { font-weight: 600; color: var(--white); font-size: 14.5px; margin-bottom: 4px; }
+  .step-desc { font-size: 13.5px; color: var(--text2); }
+  .step-img-placeholder { background: var(--panel); border: 1px dashed var(--border); border-radius: 8px; padding: 12px 16px; font-size: 12px; color: var(--text3); font-family: var(--mono); margin-top: 8px; }
+
+  /* FAILURE CARDS */
+  .failure-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+  .failure-card { background: var(--navy2); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; cursor: pointer; transition: border-color 0.2s, transform 0.15s; }
+  .failure-card:hover { border-color: var(--amber); transform: translateY(-2px); }
+  .failure-card.expanded { grid-column: span 2; }
+  .failure-svg-wrap { background: var(--panel); padding: 16px; text-align: center; border-bottom: 1px solid var(--border); }
+  .failure-info { padding: 14px 16px; }
+  .failure-name { font-size: 14px; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+  .failure-cause { font-size: 12px; color: var(--text3); font-family: var(--mono); margin-bottom: 8px; }
+  .failure-solution { font-size: 12.5px; color: var(--text2); display: none; }
+  .failure-card.expanded .failure-solution { display: block; }
+  .failure-toggle { font-size: 11px; color: var(--amber); font-family: var(--mono); cursor: pointer; margin-top: 8px; }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; }
+  .checklist li { display: flex; align-items: flex-start; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13.5px; color: var(--text); }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist input[type=checkbox] { width: 16px; height: 16px; min-width: 16px; margin-top: 3px; accent-color: var(--amber); cursor: pointer; }
+  .checklist label { cursor: pointer; }
+
+  /* QUICK REF */
+  .qref-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+  .qref-item { background: var(--panel); border-radius: 8px; padding: 14px 16px; border: 1px solid var(--border); }
+  .qref-label { font-size: 11px; font-family: var(--mono); color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+  .qref-val { font-size: 14px; font-weight: 600; color: var(--amber); font-family: var(--mono); }
+  .qref-sub { font-size: 11.5px; color: var(--text3); margin-top: 2px; }
+
+  /* COVER */
+  .cover-hero { text-align: center; padding: 36px 0 28px; border-bottom: 1px solid var(--border); margin-bottom: 28px; }
+  .cover-hero .printer-icon { font-size: 44px; margin-bottom: 14px; display: block; }
+  .cover-hero h2 { font-size: 30px; margin-bottom: 8px; }
+  .cover-hero .model { display: inline-block; background: var(--amber-dim); color: var(--amber); font-family: var(--mono); font-size: 12px; padding: 3px 12px; border-radius: 20px; margin-bottom: 14px; border: 1px solid rgba(245,166,35,0.3); }
+  .cover-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; }
+  .cover-meta-item { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 14px; text-align: center; }
+  .cover-meta-label { font-size: 11px; font-family: var(--mono); color: var(--text3); text-transform: uppercase; margin-bottom: 4px; }
+  .cover-meta-val { font-size: 15px; font-weight: 600; color: var(--white); }
+
+  svg.diagram { display: block; }
+
+  @media print {
+    #sidebar { display: none; }
+    .section { display: block !important; page-break-before: always; }
+    body { display: block; }
+    #main { padding: 20px; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sidebar-header">
+
+    <!-- Logo Minera Centinela -->
+    <div class="centinela-logo">
+      <svg width="36" height="36" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+        <!-- Círculo base azul Centinela -->
+        <circle cx="18" cy="18" r="17" fill="#0d4f7a" stroke="#1a6fa8" stroke-width="1"/>
+        <!-- Triángulo / montaña estilizada (referencia minera) -->
+        <polygon points="18,7 28,26 8,26" fill="none" stroke="#f5a623" stroke-width="1.8" stroke-linejoin="round"/>
+        <!-- Pico interno -->
+        <polygon points="18,12 23,22 13,22" fill="#f5a623" opacity="0.5"/>
+        <!-- Punto cénit -->
+        <circle cx="18" cy="7" r="2" fill="#f5a623"/>
+      </svg>
+      <div>
+        <div style="font-size:10px;font-weight:700;color:#4a9eff;letter-spacing:0.04em;text-transform:uppercase;line-height:1.2">Minera</div>
+        <div style="font-size:11px;font-weight:700;color:#e8edf5;letter-spacing:0.06em;text-transform:uppercase;line-height:1.2">Centinela</div>
+      </div>
+    </div>
+
+    <div class="sidebar-title-block">
+      <h1>Manual Operativo</h1>
+      <div class="sidebar-subtitle">Impresión de copas con<br>Bambu Lab P2S</div>
+    </div>
+  </div>
+
+  <div class="nav-section-label">Contenido</div>
+
+  <a class="nav-item active" onclick="showSection('portada')">
+    <span class="nav-num">00</span> Portada y presentación
+  </a>
+  <a class="nav-item" onclick="showSection('impresora')">
+    <span class="nav-num">01</span> Conoce tu impresora
+  </a>
+  <a class="nav-item" onclick="showSection('operacion')">
+    <span class="nav-num">02</span> Cómo imprimir paso a paso
+  </a>
+  <a class="nav-item" onclick="showSection('fallas')">
+    <span class="nav-num">03</span> Fallas comunes (con imágenes)
+  </a>
+  <a class="nav-item" onclick="showSection('mantenimiento')">
+    <span class="nav-num">04</span> Mantenimiento periódico
+  </a>
+  <a class="nav-item" onclick="showSection('referencia')">
+    <span class="nav-num">05</span> Referencia rápida
+  </a>
+
+  <div class="sidebar-footer">
+    v1.2 · Laboratorio de aceites<br>
+    Taller Central, Minera Centinela<br>
+    Impresora: Bambu Lab P2S + AMS 2 Pro
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main id="main">
+
+  <!-- 00 PORTADA -->
+  <section class="section active" id="portada">
+    <div class="cover-hero">
+      <span class="printer-icon">🖨️</span>
+      <h2>Manual de Operación</h2>
+      <div class="model">Bambu Lab P2S · Laboratorio de Aceites · Taller Central</div>
+      <p style="color:var(--text2);font-size:14px;max-width:560px;margin:0 auto">
+        Guía práctica para el personal del laboratorio de análisis de aceites.<br>
+        Fabricación de copas plásticas de un solo uso para instrumento R4 RotrOil.
+      </p>
+      <div class="cover-meta">
+        <div class="cover-meta-item">
+          <div class="cover-meta-label">Material</div>
+          <div class="cover-meta-val">PLA</div>
+        </div>
+        <div class="cover-meta-item">
+          <div class="cover-meta-label">Temperatura boquilla</div>
+          <div class="cover-meta-val">200–220 °C</div>
+        </div>
+        <div class="cover-meta-item">
+          <div class="cover-meta-label">Temperatura cama</div>
+          <div class="cover-meta-val">55–60 °C</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SECCIÓN FOR DUMMIES ===== -->
+    <div class="dummies-box">
+      <h3>🧠 ¿Qué es una impresora 3D? — Explicación desde cero</h3>
+      <p style="margin-top:12px">
+        Una impresora 3D es básicamente una máquina que <strong style="color:var(--white)">construye objetos físicos capa por capa</strong>,
+        igual que si apiláramos hojas de papel muy delgadas hasta formar un sólido. Solo que en vez de papel,
+        usa un hilo de plástico que se derrite y se deposita con precisión.
+      </p>
+      <p>
+        Piénsalo así: imagina que quieres construir una pirámide de arena.
+        Si la haces lanzando arena desde arriba, queda un desorden. Pero si la construyes
+        <strong style="color:var(--white)">capa a capa desde abajo</strong>, añadiendo una capa fina a la vez,
+        obtienes una forma perfecta y reproducible. Eso es exactamente lo que hace la impresora 3D.
+      </p>
+
+      <div class="analogy-grid">
+        <div class="analogy-item">
+          <span class="analogy-icon">🧵</span>
+          <div class="analogy-label">Filamento</div>
+          <div class="analogy-val">= la "tinta" (hilo de plástico en un rollo)</div>
+        </div>
+        <div class="analogy-item">
+          <span class="analogy-icon">🔥</span>
+          <div class="analogy-label">Boquilla</div>
+          <div class="analogy-val">= la "punta del lápiz" (derrite y deposita el plástico)</div>
+        </div>
+        <div class="analogy-item">
+          <span class="analogy-icon">📄</span>
+          <div class="analogy-label">Cama</div>
+          <div class="analogy-val">= la "hoja de papel" (donde se construye la pieza)</div>
+        </div>
+      </div>
+
+      <p style="margin-top:14px">
+        En nuestro caso, la impresora recibe un archivo con el diseño de la copa del R4 RotrOil
+        y la fabrica automáticamente en ~50 minutos. <strong style="color:var(--white)">No se necesita experiencia técnica</strong>
+        para operar la máquina siguiendo este manual: es más parecido a usar un microondas
+        que a programar una máquina industrial.
+      </p>
+
+      <div style="background:var(--panel);border-radius:8px;padding:14px 16px;margin-top:12px;display:flex;gap:16px;align-items:flex-start">
+        <span style="font-size:20px">💡</span>
+        <div style="font-size:13px;color:var(--text2)">
+          <strong style="color:var(--white)">¿Por qué fabricamos las copas en vez de comprarlas?</strong><br>
+          Las copas originales se importan desde Italia, lo que genera costos altos y quiebres de stock
+          por logística. Con la impresora 3D producimos copas equivalentes en el laboratorio, en el momento
+          que se necesiten, a una fracción del costo.
+        </div>
+      </div>
+    </div>
+
+    <h3>Propósito de este manual</h3>
+    <p>
+      Este manual fue creado para el personal del laboratorio de análisis de aceites que
+      <strong style="color:var(--white)">no tiene experiencia previa</strong> con impresoras 3D.
+      Su único objetivo es producir las copas plásticas de un solo uso necesarias para el
+      instrumento <strong style="color:var(--amber)">R4 RotrOil</strong>.
+    </p>
+
+    <div class="infobox infobox-ok">
+      <span class="infobox-icon">✅</span>
+      La <strong>Bambu Lab P2S</strong> con accesorio <strong>AMS 2 Pro</strong> es una impresora de segunda
+      generación con interfaz táctil de 5", detección de errores por <strong>IA en tiempo real</strong>,
+      extrusor inteligente (DynaSense) y sistema de aire adaptativo (Adaptive Airflow). Para el uso en
+      este laboratorio, el AMS 2 Pro opera en modo <strong>carga continua</strong> con un solo filamento PLA.
+    </div>
+
+    <h3>¿Qué puedo hacer con este manual?</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px">
+      <div class="card card-green">
+        <div class="card-title"><span>✅</span> Sí podré hacer</div>
+        <ul style="padding-left:16px;font-size:13px;color:var(--text2);line-height:2">
+          <li>Iniciar una impresión desde la pantalla de la impresora</li>
+          <li>Cambiar el filamento PLA en el AMS 2 Pro</li>
+          <li>Identificar y corregir las fallas más comunes</li>
+          <li>Hacer mantenimiento básico preventivo</li>
+        </ul>
+      </div>
+      <div class="card card-red">
+        <div class="card-title"><span>❌</span> Requiere soporte externo</div>
+        <ul style="padding-left:16px;font-size:13px;color:var(--text2);line-height:2">
+          <li>Diseñar o modificar el modelo 3D de la copa</li>
+          <li>Cambiar parámetros del software de laminado</li>
+          <li>Reparaciones mecánicas o eléctricas</li>
+          <li>Actualizar firmware de la impresora</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Glosario básico</h3>
+    <table>
+      <tr><th>Término</th><th>Qué significa</th></tr>
+      <tr><td><strong style="color:var(--amber);font-family:var(--mono)">Filamento</strong></td><td>El material plástico (PLA) en forma de rollo que alimenta la impresora, como el cartucho de una impresora de tinta</td></tr>
+      <tr><td><strong style="color:var(--amber);font-family:var(--mono)">Boquilla / Nozzle</strong></td><td>La punta metálica por donde sale el plástico fundido. Opera a temperaturas muy altas — nunca tocar</td></tr>
+      <tr><td><strong style="color:var(--amber);font-family:var(--mono)">Cama / Bed</strong></td><td>La superficie caliente donde se construye la pieza. Tiene una lámina magnética removible encima</td></tr>
+      <tr><td><strong style="color:var(--amber);font-family:var(--mono)">Lámina magnética</strong></td><td>Superficie flexible que se adhiere a la cama por imanes. Las piezas se imprimen sobre ella y se retiran al doblarla</td></tr>
+      <tr><td><strong style="color:var(--amber);font-family:var(--mono)">Capa / Layer</strong></td><td>Cada pasada horizontal de plástico; la pieza se construye apilando cientos de capas muy delgadas</td></tr>
+      <tr><td><strong style="color:var(--amber);font-family:var(--mono)">AMS 2 Pro</strong></td><td>Accesorio de la impresora que carga y alimenta el filamento automáticamente. En este laboratorio opera en modo carga continua</td></tr>
+      <tr><td><strong style="color:var(--amber);font-family:var(--mono)">Warping</strong></td><td>Defecto donde las esquinas de la pieza se levantan de la cama durante la impresión</td></tr>
+      <tr><td><strong style="color:var(--amber);font-family:var(--mono)">Stringing</strong></td><td>Hilos finos de plástico que quedan entre partes de la pieza, como telaraña</td></tr>
+    </table>
+
+    <div class="infobox infobox-ok">
+      <span class="infobox-icon">💡</span>
+      El archivo de impresión ya está <strong>preconfigurado</strong> para la copa del R4 RotrOil
+      y el pendrive está <strong>siempre instalado en la impresora</strong>. En condiciones normales,
+      solo debes verificar el filamento, seleccionar el archivo desde la pantalla e iniciar.
+      ¡Es más simple de lo que parece!
+    </div>
+  </section>
+
+  <!-- 01 IMPRESORA -->
+  <section class="section" id="impresora">
+    <div class="section-tag">Sección 01</div>
+    <h2>Conoce tu impresora</h2>
+    <p class="subtitle">Partes principales de la Bambu Lab P2S con accesorio AMS 2 Pro.</p>
+
+    <!-- Diagrama SVG de la impresora -->
+    <div class="card" style="padding:20px">
+      <svg class="diagram" viewBox="0 0 760 460" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+
+        <!-- Carcasa exterior P2S -->
+        <rect x="100" y="30" width="310" height="370" rx="12" fill="#162030" stroke="#2e4158" stroke-width="1.5"/>
+        <!-- Ventana de vidrio -->
+        <rect x="110" y="40" width="290" height="295" rx="8" fill="#0f1923" stroke="#2e4158" stroke-width="1" stroke-dasharray="4 3"/>
+        <text font-family="'Courier New', monospace" font-size="10" fill="#3a5070" x="175" y="195" text-anchor="middle">Ventana de</text>
+        <text font-family="'Courier New', monospace" font-size="10" fill="#3a5070" x="175" y="210" text-anchor="middle">observación</text>
+        <text font-family="'Courier New', monospace" font-size="9" fill="#2e4158" x="175" y="224" text-anchor="middle">(vidrio con lámina</text>
+        <text font-family="'Courier New', monospace" font-size="9" fill="#2e4158" x="175" y="235" text-anchor="middle">de seguridad)</text>
+
+        <!-- Cama de impresión con lámina PEI -->
+        <rect x="130" y="318" width="250" height="8" rx="2" fill="#1e2d3d" stroke="#2e4158" stroke-width="0.5"/>
+        <rect x="130" y="308" width="250" height="10" rx="2" fill="#243447" stroke="#4a9eff" stroke-width="1"/>
+        <text font-family="'Segoe UI', sans-serif" font-size="9" fill="#82b8ff" x="255" y="316" text-anchor="middle">LÁMINA PEI</text>
+
+        <!-- Cabezal / Extrusora P2S -->
+        <rect x="220" y="110" width="55" height="44" rx="4" fill="#243447" stroke="#f5a623" stroke-width="1.5"/>
+        <circle cx="247" cy="158" r="5" fill="#f5a623" opacity="0.9"/>
+        <!-- Cámara IA integrada -->
+        <circle cx="263" cy="117" r="4" fill="#4a9eff" opacity="0.8"/>
+        <text font-family="'Segoe UI', sans-serif" font-size="9" fill="#4a9eff" x="263" y="115" text-anchor="middle" dy="-6">IA</text>
+
+        <!-- Guías ejes -->
+        <line x1="140" y1="70" x2="140" y2="308" stroke="#2e4158" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="380" y1="70" x2="380" y2="308" stroke="#2e4158" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="140" y1="130" x2="380" y2="130" stroke="#2e4158" stroke-width="1" stroke-dasharray="3 3"/>
+
+        <!-- Pantalla táctil 5" -->
+        <rect x="106" y="340" width="80" height="48" rx="4" fill="#1e2d3d" stroke="#2e4158" stroke-width="1"/>
+        <rect x="110" y="344" width="72" height="36" rx="3" fill="#0f1923"/>
+        <rect x="113" y="347" width="66" height="30" rx="2" fill="#0d2035" opacity="0.9"/>
+        <text font-family="'Segoe UI', sans-serif" font-size="8" fill="#4a9eff" x="146" y="363" text-anchor="middle">P2S</text>
+        <text font-family="'Segoe UI', sans-serif" font-size="7" fill="#5a7290" x="146" y="373" text-anchor="middle">Pantalla 5"</text>
+
+        <!-- Puerto USB -->
+        <rect x="330" y="395" width="40" height="10" rx="2" fill="#1e2d3d" stroke="#2e4158" stroke-width="1"/>
+
+        <!-- Ventilador -->
+        <circle cx="360" cy="65" r="11" fill="#1e2d3d" stroke="#2e4158" stroke-width="1"/>
+        <text font-family="'Segoe UI', sans-serif" font-size="8" fill="#5a7290" x="360" y="69" text-anchor="middle">FAN</text>
+
+        <!-- Label P2S -->
+        <rect x="104" y="392" width="116" height="18" rx="4" fill="none" stroke="#2e4158" stroke-width="0.5"/>
+        <text font-family="'Courier New', monospace" font-size="9" fill="#3a5070" x="162" y="404" text-anchor="middle">BAMBU LAB P2S</text>
+
+        <!-- ===== AMS 2 PRO ===== -->
+        <!-- Caja AMS -->
+        <rect x="440" y="80" width="200" height="200" rx="10" fill="#1a2535" stroke="#0fb8a0" stroke-width="1.5"/>
+        <!-- Título AMS -->
+        <text font-family="'Courier New', monospace" font-size="10" fill="#0fb8a0" x="540" y="73" text-anchor="middle">AMS 2 PRO</text>
+        <!-- 4 ranuras bobinas -->
+        <rect x="458" y="100" width="75" height="70" rx="6" fill="#243447" stroke="#2e4158" stroke-width="1"/>
+        <ellipse cx="496" cy="135" rx="24" ry="24" fill="#1e2d3d" stroke="#42b883" stroke-width="1.2"/>
+        <ellipse cx="496" cy="135" rx="12" ry="12" fill="#162030" stroke="#2e4158" stroke-width="0.8"/>
+        <text font-family="'Segoe UI', sans-serif" font-size="9" fill="#7fd4ab" x="496" y="139" text-anchor="middle">PLA</text>
+        <text font-family="'Courier New',monospace" font-size="8" fill="#3a5070" x="496" y="182" text-anchor="middle">Ranura 1</text>
+
+        <rect x="545" y="100" width="75" height="70" rx="6" fill="#243447" stroke="#2e4158" stroke-width="0.5"/>
+        <ellipse cx="583" cy="135" rx="24" ry="24" fill="#1e2d3d" stroke="#2e4158" stroke-width="0.8" opacity="0.5"/>
+        <text font-family="'Courier New',monospace" font-size="8" fill="#2e4158" x="583" y="182" text-anchor="middle">Ranura 2</text>
+        <rect x="458" y="188" width="75" height="70" rx="6" fill="#243447" stroke="#2e4158" stroke-width="0.5"/>
+        <ellipse cx="496" cy="223" rx="24" ry="24" fill="#1e2d3d" stroke="#2e4158" stroke-width="0.8" opacity="0.5"/>
+        <text font-family="'Courier New',monospace" font-size="8" fill="#2e4158" x="496" y="270" text-anchor="middle">Ranura 3</text>
+        <rect x="545" y="188" width="75" height="70" rx="6" fill="#243447" stroke="#2e4158" stroke-width="0.5"/>
+        <ellipse cx="583" cy="223" rx="24" ry="24" fill="#1e2d3d" stroke="#2e4158" stroke-width="0.8" opacity="0.5"/>
+        <text font-family="'Courier New',monospace" font-size="8" fill="#2e4158" x="583" y="270" text-anchor="middle">Ranura 4</text>
+
+        <!-- Cable AMS → impresora -->
+        <path d="M440 150 Q420 150 410 150 L410 130 Q405 130 400 130" fill="none" stroke="#0fb8a0" stroke-width="1.5" stroke-dasharray="5 3" opacity="0.7"/>
+        <text font-family="'Courier New', monospace" font-size="9" fill="#0a9080" x="425" y="145" text-anchor="middle">cable AMS</text>
+
+        <!-- Etiquetas derechas -->
+        <!-- Pantalla -->
+        <line x1="186" y1="364" x2="490" y2="380" stroke="#4a9eff" stroke-width="0.8" stroke-dasharray="3 2" opacity="0.5"/>
+        <text font-family="'Segoe UI', sans-serif" font-size="12" fill="#82b8ff" x="494" y="376">Pantalla táctil 5"</text>
+        <text font-family="'Segoe UI', sans-serif" font-size="10" fill="#5a7290" x="494" y="390">Interfaz 2ª generación</text>
+
+        <!-- Boquilla -->
+        <line x1="252" y1="163" x2="490" y2="415" stroke="#f5a623" stroke-width="0.8" stroke-dasharray="3 2" opacity="0.4"/>
+        <text font-family="'Segoe UI', sans-serif" font-size="12" fill="#f5c96a" x="494" y="411">Boquilla (Nozzle)</text>
+        <text font-family="'Segoe UI', sans-serif" font-size="10" fill="#5a7290" x="494" y="425">200–220 °C · acero endurecido</text>
+
+        <!-- Cama -->
+        <line x1="380" y1="312" x2="490" y2="340" stroke="#4a9eff" stroke-width="0.8" stroke-dasharray="3 2" opacity="0.4"/>
+        <text font-family="'Segoe UI', sans-serif" font-size="12" fill="#82b8ff" x="494" y="336">Cama + lámina PEI</text>
+        <text font-family="'Segoe UI', sans-serif" font-size="10" fill="#5a7290" x="494" y="350">magnética removible · 55–60 °C</text>
+
+        <!-- USB -->
+        <line x1="350" y1="400" x2="490" y2="458" stroke="#2e4158" stroke-width="0.8" stroke-dasharray="3 2" opacity="0.4"/>
+        <text font-family="'Segoe UI', sans-serif" font-size="12" fill="#8ba0b8" x="494" y="454">Puerto USB</text>
+        <text font-family="'Segoe UI', sans-serif" font-size="10" fill="#5a7290" x="494" y="468">pendrive siempre instalado</text>
+
+        <!-- AMS etiqueta activo -->
+        <rect x="440" y="286" width="200" height="22" rx="4" fill="rgba(15,184,160,0.1)" stroke="rgba(15,184,160,0.3)" stroke-width="0.5"/>
+        <text font-family="'Segoe UI', sans-serif" font-size="10" fill="#0fb8a0" x="540" y="301" text-anchor="middle">Modo: carga continua (ranura 1)</text>
+      </svg>
+    </div>
+
+    <h3>Partes que debes conocer</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="card card-amber">
+        <div class="card-title">🔥 Boquilla (Nozzle)</div>
+        <p style="font-size:13px;color:var(--text2)">Funde el filamento PLA y lo deposita en capas. Opera a 200–220 °C con acero endurecido. <strong style="color:var(--red)">No tocar nunca en operación — quema gravemente.</strong></p>
+      </div>
+      <div class="card card-blue">
+        <div class="card-title">📋 Cama con lámina PEI</div>
+        <p style="font-size:13px;color:var(--text2)">Superficie caliente (55–60 °C) donde se construye la pieza. Encima tiene una <strong style="color:var(--white)">lámina magnética PEI flexible</strong> que se retira para sacar las piezas fácilmente.</p>
+      </div>
+      <div class="card card-teal">
+        <div class="card-title">📱 Pantalla táctil 5" (2ª gen)</div>
+        <p style="font-size:13px;color:var(--text2)">Pantalla intuitiva similar a un smartphone. Todas las operaciones del laboratorio se hacen desde aquí. Incluye instrucciones visuales paso a paso.</p>
+      </div>
+      <div class="card card-purple">
+        <div class="card-title">🔄 AMS 2 Pro — Carga continua</div>
+        <p style="font-size:13px;color:var(--text2)">Accesorio que <strong style="color:var(--white)">alimenta el filamento automáticamente</strong> a la impresora. En este laboratorio opera con <strong style="color:var(--white)">una sola bobina PLA en la ranura 1</strong>, en modo carga continua. Cuando la bobina se agota, se reemplaza sin detener el flujo de trabajo.</p>
+      </div>
+    </div>
+
+    <h3>El AMS 2 Pro — ¿qué hace exactamente?</h3>
+    <p>
+      El AMS 2 Pro (Automatic Material System) es un módulo externo que se conecta a la impresora y
+      actúa como un "alimentador inteligente" de filamento. Detecta automáticamente cuánto material queda
+      en la bobina, controla la tensión del hilo y lo guía sin enredos hasta la boquilla.
+    </p>
+    <div class="infobox infobox-info">
+      <span class="infobox-icon">🔄</span>
+      <strong>Uso en este laboratorio:</strong> Aunque el AMS 2 Pro soporta hasta 4 bobinas para
+      impresión multicolor, aquí lo usamos solo con <strong>1 bobina de PLA en la ranura 1</strong>
+      (carga continua). Las ranuras 2, 3 y 4 quedan vacías. No es necesario configurar nada — el
+      perfil de impresión ya está ajustado para este modo.
+    </div>
+
+    <h3>LED de estado de la impresora</h3>
+    <table>
+      <tr><th>Color del LED</th><th>Qué significa</th><th>Qué hacer</th></tr>
+      <tr><td><span style="color:#42b883;font-weight:700">● Verde fijo</span></td><td>Lista / En espera</td><td>Puede iniciar impresión normalmente</td></tr>
+      <tr><td><span style="color:#4a9eff;font-weight:700">● Azul parpadeando</span></td><td>Calentando / Preparando</td><td>Esperar, el proceso comenzará solo</td></tr>
+      <tr><td><span style="color:#f5a623;font-weight:700">● Ámbar fijo</span></td><td>Impresión en curso</td><td>No interrumpir, observar desde la ventana</td></tr>
+      <tr><td><span style="color:#e85d4a;font-weight:700">● Rojo fijo</span></td><td>Error detectado</td><td>Ver mensaje en pantalla táctil, consultar Sección 03</td></tr>
+      <tr><td><span style="color:#e85d4a;font-weight:700">● Rojo parpadeando</span></td><td>Error crítico</td><td>Apagar la impresora y contactar al Ingeniero de Confiabilidad</td></tr>
+    </table>
+
+    <div class="infobox infobox-info">
+      <span class="infobox-icon">🤖</span>
+      La P2S tiene <strong>detección de errores por IA</strong> integrada: la cámara 1080p monitorea
+      la impresión en tiempo real y puede <strong>pausar automáticamente</strong> si detecta espagueti
+      o blobs en la boquilla. Si esto ocurre, la pantalla mostrará el problema detectado y pedirá confirmación.
+    </div>
+  </section>
+
+  <!-- 02 OPERACIÓN -->
+  <section class="section" id="operacion">
+    <div class="section-tag">Sección 02</div>
+    <h2>Cómo imprimir</h2>
+    <p class="subtitle">Sigue estos pasos cada vez que necesites producir copas para el R4 RotrOil.</p>
+
+    <div class="infobox infobox-ok">
+      <span class="infobox-icon">📁</span>
+      El archivo de impresión se llama <code style="background:var(--panel);padding:2px 6px;border-radius:4px;font-family:var(--mono);color:var(--amber)">Rotroil_vaso_muestra_v1.5mm</code>
+      (o una versión similar con número de versión actualizado, ej: <code style="background:var(--panel);padding:1px 5px;border-radius:3px;font-family:var(--mono);color:var(--text2)">v1.6mm</code>, <code style="background:var(--panel);padding:1px 5px;border-radius:3px;font-family:var(--mono);color:var(--text2)">v2.0mm</code>).
+      El pendrive está <strong>siempre instalado en la impresora</strong>. Todos los parámetros ya están configurados — <strong>no modifiques el archivo</strong>.
+    </div>
+
+    <h3>Antes de comenzar — Lista de verificación</h3>
+    <ul class="checklist" id="pre-check">
+      <li><input type="checkbox" id="c1"><label for="c1">La impresora está encendida y muestra LED verde o pantalla en reposo</label></li>
+      <li><input type="checkbox" id="c2"><label for="c2">Hay suficiente filamento en la bobina del AMS 2 Pro — ranura 1 (mínimo un tercio de bobina visible)</label></li>
+      <li><input type="checkbox" id="c3"><label for="c3">La lámina PEI está instalada en la cama, limpia y sin restos de impresiones anteriores</label></li>
+      <li><input type="checkbox" id="c4"><label for="c4">La puerta de la impresora está cerrada (la P2S regula el flujo de aire automáticamente)</label></li>
+    </ul>
+
+    <h3>Procedimiento de impresión</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <div class="step-title">Limpiar la lámina PEI de la cama</div>
+          <div class="step-desc">
+            Retira la lámina magnética PEI de la cama levantándola desde una esquina (se despega con facilidad, está sujeta solo por imanes).
+            Límpiala con un paño de microfibra humedecido con <strong style="color:var(--white)">alcohol isopropílico 70%</strong>.
+            Deja secar 30 segundos y vuelve a instalarla alineando la ranura guía con la marca de la cama.
+          </div>
+          <div class="infobox infobox-warn" style="margin-top:8px">
+            <span class="infobox-icon">⚠️</span>
+            No uses acetona ni thinner. Solo alcohol isopropílico. <strong>No toques la superficie con los dedos desnudos</strong>
+            después de limpiar — el aceite natural de la piel arruina la adherencia del PLA.
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <div class="step-title">Verificar el filamento en el AMS 2 Pro</div>
+          <div class="step-desc">
+            Revisa visualmente que la bobina de PLA en la <strong style="color:var(--amber)">ranura 1 del AMS 2 Pro</strong>
+            tenga filamento suficiente. El hilo debe entrar sin enredos por el tubo guía que va
+            hacia la impresora. Si la bobina está casi vacía (menos de ~50 g), reemplázala ahora
+            (ver procedimiento de cambio de filamento al final de esta sección).
+          </div>
+          <div class="step-img-placeholder">
+            💡 Señal visual: puedes girar suavemente la bobina con la mano — debe girar libremente sin resistencia. Si ofrece resistencia, el filamento puede estar enredado.
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <div class="step-title">Seleccionar el archivo desde la pantalla táctil</div>
+          <div class="step-desc">
+            En la pantalla táctil de la impresora, toca:
+            <span style="display:inline-flex;align-items:center;gap:4px;background:var(--panel);padding:4px 10px;border-radius:6px;font-family:var(--mono);font-size:12px;color:var(--amber);margin:6px 0;border:1px solid var(--border)">
+              Imprimir → USB → buscar archivo Rotroil_vaso_muestra_...
+            </span>
+            <br>El pendrive ya está instalado. Selecciona el archivo con el nombre
+            <code style="background:var(--panel);padding:1px 5px;border-radius:3px;font-family:var(--mono);color:var(--teal)">Rotroil_vaso_muestra_v1.5mm</code>
+            (o la versión más reciente si el nombre cambió).
+          </div>
+          <div class="infobox infobox-info" style="margin-top:8px">
+            <span class="infobox-icon">ℹ️</span>
+            Si hay varios archivos con nombre similar (ej: v1.5mm, v1.6mm), usa siempre el de
+            <strong>número de versión más alto</strong> — es el más actualizado. En caso de duda,
+            consulta al Ingeniero de Confiabilidad.
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <div class="step-title">Iniciar la impresión</div>
+          <div class="step-desc">
+            Toca <strong style="color:var(--amber)">"Imprimir ahora"</strong> en la pantalla.
+            La impresora comenzará a calentar automáticamente — este proceso demora
+            <strong style="color:var(--white)">3–5 minutos</strong>. Verás las temperaturas subir
+            en la pantalla: boquilla hacia 210 °C y cama hacia 55 °C. No abras la puerta durante este proceso.
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <div class="step-title">Calibración automática y verificación IA (no interrumpir)</div>
+          <div class="step-desc">
+            La P2S realiza dos procesos automáticos al inicio: calibra la nivelación de cama con su
+            sensor de alta frecuencia, y luego la IA verifica los parámetros del inicio.
+            Ambos duran <strong style="color:var(--white)">1–3 minutos</strong>.
+            <strong style="color:var(--red)">No toques la impresora durante este proceso.</strong>
+            Si la IA detecta algún problema, mostrará un aviso en pantalla antes de comenzar.
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-body">
+          <div class="step-title">Observar las primeras capas (crítico)</div>
+          <div class="step-desc">
+            Los primeros 5 minutos de impresión son los más importantes. Observa a través de la ventana:
+          </div>
+          <div style="margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px">
+            <div style="background:var(--green-dim);border-radius:6px;padding:10px;border:1px solid rgba(66,184,131,0.2)">
+              <div style="color:var(--green);font-weight:600;margin-bottom:4px">✅ Primera capa correcta</div>
+              <div style="color:var(--text2)">El plástico se adhiere plano y uniforme a la lámina PEI. Las líneas se ven lisas y bien pegadas entre sí.</div>
+            </div>
+            <div style="background:var(--red-dim);border-radius:6px;padding:10px;border:1px solid rgba(232,93,74,0.2)">
+              <div style="color:var(--red);font-weight:600;margin-bottom:4px">❌ Primera capa incorrecta</div>
+              <div style="color:var(--text2)">El plástico no adhiere, flota, las líneas son redonditas o hay hilos sueltos. Cancelar y ver Sección 03.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">7</div>
+        <div class="step-body">
+          <div class="step-title">Esperar la finalización</div>
+          <div class="step-desc">
+            La impresión de una copa demora aprox. <strong style="color:var(--white)">45–60 minutos</strong>.
+            La impresora apagará los calentadores automáticamente al terminar y emitirá una señal sonora.
+            <strong style="color:var(--white)">Espera 5 minutos</strong> antes de abrir para que la pieza y la lámina enfríen — las piezas frías se desprenden mucho más fácil.
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">8</div>
+        <div class="step-body">
+          <div class="step-title">Retirar las copas impresas</div>
+          <div class="step-desc" style="line-height:1.9">
+            <strong style="color:var(--white)">a)</strong> Abre la puerta de la impresora.<br>
+            <strong style="color:var(--white)">b)</strong> Retira la <strong style="color:var(--amber)">lámina PEI magnética</strong> levantándola desde una esquina. Se despega fácilmente de la cama.<br>
+            <strong style="color:var(--white)">c)</strong> Con la lámina fuera de la impresora, <strong style="color:var(--white)">dóblala suavemente</strong> (un arco leve, sin forzar) — las copas se desprenderán solas. Si alguna no cede, espera 2 minutos más y repite.<br>
+            <strong style="color:var(--white)">d)</strong> Retira los bordes o restos de plástico que puedan haber quedado en la lámina usando los dedos o una espátula de plástico.<br>
+            <strong style="color:var(--white)">e)</strong> Limpia la superficie de la lámina con alcohol isopropílico y paño de microfibra.<br>
+            <strong style="color:var(--white)">f)</strong> Reinstala la lámina en la cama: <strong style="color:var(--amber)">alinea la ranura guía lateral de la lámina con la marca de referencia de la cama</strong> y apóyala suavemente — los imanes la sujetarán solos. Verifica que quede plana y centrada.
+          </div>
+          <div class="infobox infobox-danger" style="margin-top:10px">
+            <span class="infobox-icon">🚫</span>
+            <strong>Nunca uses herramientas metálicas</strong> (destornilladores, espátulas de acero) para desprender piezas de la lámina PEI — rayarás la superficie y reducirás su vida útil. Usa solo espátulas de plástico o simplemente dobla la lámina.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Cómo cambiar el filamento PLA en el AMS 2 Pro</h3>
+    <div class="infobox infobox-info">
+      <span class="infobox-icon">🔄</span>
+      El filamento se carga y descarga desde el <strong>AMS 2 Pro</strong>, no directamente en la impresora.
+      Solo cambia cuando la bobina esté casi vacía o el hilo se haya cortado.
+      Usa siempre <strong>PLA</strong>. Nunca PETG, ABS u otros en este laboratorio.
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <div class="step-title">Acceder al menú de filamento</div>
+          <div class="step-desc">En la pantalla táctil: <span style="color:var(--amber)">Configuración → Filamento → Cambiar filamento → Ranura 1</span></div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <div class="step-title">Retirar la bobina vacía del AMS</div>
+          <div class="step-desc">El AMS retirará el filamento automáticamente hacia la ranura. Sigue las instrucciones en pantalla. Una vez que el hilo esté libre, abre la tapa de la ranura 1 y retira la bobina vacía.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <div class="step-title">Instalar la nueva bobina PLA</div>
+          <div class="step-desc">Coloca la bobina nueva en la ranura 1 del AMS. Corta el extremo del hilo en diagonal (45°) y empuja por la guía de entrada hasta que el AMS lo detecte y lo jalé automáticamente.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <div class="step-title">Verificar purga en pantalla</div>
+          <div class="step-desc">La impresora extruirá un poco de plástico para purgar el sistema. Confirma en pantalla cuando veas material limpio saliendo. Puedes volver a imprimir normalmente.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 FALLAS -->
+  <section class="section" id="fallas">
+    <div class="section-tag">Sección 03</div>
+    <h2>Fallas comunes</h2>
+    <p class="subtitle">Haz clic en cada falla para ver la solución. Las ilustraciones muestran cómo se ve la pieza afectada.</p>
+
+    <div class="failure-grid" id="failure-grid">
+
+      <!-- FALLA 1: Warping -->
+      <div class="failure-card" id="f1" onclick="toggleFailure('f1')">
+        <div class="failure-svg-wrap">
+          <svg viewBox="0 0 220 130" width="200" height="120" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="100" width="200" height="12" rx="2" fill="#243447" stroke="#2e4158" stroke-width="1"/>
+            <text font-family="'Courier New',monospace" font-size="9" fill="#5a7290" x="110" y="110" text-anchor="middle">CAMA</text>
+            <path d="M30 98 Q50 72 80 65 L140 65 Q170 67 190 98" fill="none" stroke="#e85d4a" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M30 98 Q50 72 80 65 L140 65 Q170 67 190 98 L190 100 L30 100 Z" fill="rgba(232,93,74,0.15)"/>
+            <defs><marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#e85d4a" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+            <line x1="30" y1="98" x2="20" y2="85" stroke="#e85d4a" stroke-width="1.5" marker-end="url(#arr2)" opacity="0.8"/>
+            <line x1="190" y1="98" x2="200" y2="85" stroke="#e85d4a" stroke-width="1.5" marker-end="url(#arr2)" opacity="0.8"/>
+            <line x1="30" y1="98" x2="30" y2="100" stroke="#f5a623" stroke-width="2" stroke-dasharray="2 1"/>
+            <line x1="190" y1="98" x2="190" y2="100" stroke="#f5a623" stroke-width="2" stroke-dasharray="2 1"/>
+            <text font-family="'Courier New',monospace" font-size="9" fill="#f5a623" x="9" y="92">!</text>
+            <text font-family="'Courier New',monospace" font-size="9" fill="#f5a623" x="196" y="92">!</text>
+            <text font-family="'Segoe UI',sans-serif" font-size="11" fill="#f5887a" x="110" y="30" text-anchor="middle">Esquinas levantadas</text>
+            <text font-family="'Segoe UI',sans-serif" font-size="9" fill="#5a7290" x="110" y="45" text-anchor="middle">Las esquinas se despegan de la cama</text>
+          </svg>
+        </div>
+        <div class="failure-info">
+          <div class="failure-name">WARPING — Deformación por despegue</div>
+          <div class="failure-cause">Causa principal: lámina PEI sucia o temperatura de cama muy baja</div>
+          <div class="failure-toggle">▼ Ver solución</div>
+          <div class="failure-solution">
+            <strong style="color:var(--white)">Soluciones en orden de prioridad:</strong>
+            <ol style="padding-left:16px;margin-top:6px;line-height:2">
+              <li>Limpiar la lámina PEI con alcohol isopropílico 70%</li>
+              <li>Verificar que la temperatura de cama sea 55–60 °C</li>
+              <li>Aplicar una capa fina de pegamento de barra (Pritt) sobre la lámina PEI</li>
+              <li>La P2S tiene Adaptive Airflow — puerta cerrada es siempre correcto para PLA</li>
+              <li>Si persiste, aumentar temperatura de cama a 65 °C (consultar al Ing. de Confiabilidad)</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- FALLA 2: Stringing -->
+      <div class="failure-card" id="f2" onclick="toggleFailure('f2')">
+        <div class="failure-svg-wrap">
+          <svg viewBox="0 0 220 130" width="200" height="120" xmlns="http://www.w3.org/2000/svg">
+            <rect x="50" y="50" width="30" height="60" rx="3" fill="#243447" stroke="#2e4158" stroke-width="1"/>
+            <rect x="140" y="50" width="30" height="60" rx="3" fill="#243447" stroke="#2e4158" stroke-width="1"/>
+            <path d="M80 55 Q110 48 140 55" fill="none" stroke="#f5a623" stroke-width="0.8" opacity="0.9"/>
+            <path d="M80 62 Q110 72 140 62" fill="none" stroke="#f5a623" stroke-width="0.7" opacity="0.7"/>
+            <path d="M80 70 Q110 58 140 70" fill="none" stroke="#f5a623" stroke-width="0.6" opacity="0.6"/>
+            <path d="M80 78 Q110 68 140 75" fill="none" stroke="#f5a623" stroke-width="0.9" opacity="0.8"/>
+            <path d="M80 85 Q110 95 140 88" fill="none" stroke="#f5a623" stroke-width="0.6" opacity="0.5"/>
+            <path d="M80 92 Q110 82 140 95" fill="none" stroke="#f5a623" stroke-width="0.7" opacity="0.7"/>
+            <text font-family="'Segoe UI',sans-serif" font-size="11" fill="#f5c96a" x="110" y="25" text-anchor="middle">Hilos entre partes</text>
+            <text font-family="'Segoe UI',sans-serif" font-size="9" fill="#5a7290" x="110" y="40" text-anchor="middle">"Telaraña" de plástico</text>
+            <rect x="10" y="112" width="200" height="8" rx="2" fill="#243447" stroke="#2e4158" stroke-width="0.5"/>
+          </svg>
+        </div>
+        <div class="failure-info">
+          <div class="failure-name">STRINGING — Telaraña de plástico</div>
+          <div class="failure-cause">Causa principal: temperatura de boquilla demasiado alta</div>
+          <div class="failure-toggle">▼ Ver solución</div>
+          <div class="failure-solution">
+            <strong style="color:var(--white)">Soluciones:</strong>
+            <ol style="padding-left:16px;margin-top:6px;line-height:2">
+              <li>Reducir temperatura de boquilla en 5 °C (ej: de 215 a 210 °C) — consultar al Ing. de Confiabilidad para modificar el perfil</li>
+              <li>Los hilos ya impresos se pueden retirar con pinzas finas</li>
+              <li>Si la copa tiene muchos hilos en el interior, descartarla — puede contaminar la muestra de aceite</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- FALLA 3: Sub-extrusión -->
+      <div class="failure-card" id="f3" onclick="toggleFailure('f3')">
+        <div class="failure-svg-wrap">
+          <svg viewBox="0 0 220 130" width="200" height="120" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="112" width="200" height="8" rx="2" fill="#243447" stroke="#2e4158" stroke-width="0.5"/>
+            <rect x="50" y="100" width="120" height="10" rx="1" fill="#243447" stroke="#2e4158" stroke-width="0.5"/>
+            <rect x="50" y="88" width="30" height="10" rx="1" fill="#243447" stroke="#2e4158" stroke-width="0.5"/>
+            <rect x="90" y="88" width="20" height="10" rx="1" fill="#243447" stroke="#2e4158" stroke-width="0.5"/>
+            <rect x="120" y="88" width="25" height="10" rx="1" fill="#243447" stroke="#2e4158" stroke-width="0.5"/>
+            <rect x="155" y="88" width="15" height="10" rx="1" fill="#243447" stroke="#2e4158" stroke-width="0.5"/>
+            <rect x="80" y="87" width="10" height="12" rx="0" fill="#e85d4a" opacity="0.25"/>
+            <rect x="110" y="87" width="10" height="12" rx="0" fill="#e85d4a" opacity="0.25"/>
+            <rect x="145" y="87" width="10" height="12" rx="0" fill="#e85d4a" opacity="0.25"/>
+            <rect x="55" y="76" width="15" height="10" rx="1" fill="#243447" stroke="#2e4158" stroke-width="0.5" opacity="0.7"/>
+            <rect x="85" y="76" width="40" height="10" rx="1" fill="#243447" stroke="#2e4158" stroke-width="0.5" opacity="0.7"/>
+            <rect x="140" y="76" width="30" height="10" rx="1" fill="#243447" stroke="#2e4158" stroke-width="0.5" opacity="0.7"/>
+            <circle cx="73" cy="93" r="6" fill="none" stroke="#e85d4a" stroke-width="1.2" stroke-dasharray="2 1"/>
+            <text font-family="'Segoe UI',sans-serif" font-size="11" fill="#f5887a" x="110" y="25" text-anchor="middle">Capas incompletas</text>
+            <text font-family="'Segoe UI',sans-serif" font-size="9" fill="#5a7290" x="110" y="40" text-anchor="middle">Huecos y líneas que faltan en la pieza</text>
+          </svg>
+        </div>
+        <div class="failure-info">
+          <div class="failure-name">SUB-EXTRUSIÓN — Capas con huecos</div>
+          <div class="failure-cause">Causa: filamento enredado en el AMS o boquilla parcialmente obstruida</div>
+          <div class="failure-toggle">▼ Ver solución</div>
+          <div class="failure-solution">
+            <strong style="color:var(--white)">Soluciones:</strong>
+            <ol style="padding-left:16px;margin-top:6px;line-height:2">
+              <li>Verificar que el filamento no esté enredado en la bobina del AMS 2 Pro (causa más frecuente)</li>
+              <li>Revisar que el tubo guía entre el AMS y la impresora no esté doblado o pinzado</li>
+              <li>Realizar una purga de la boquilla desde el menú de mantenimiento</li>
+              <li>Si persiste, contactar al Ingeniero de Confiabilidad</li>
+            </ol>
+            <div class="infobox infobox-danger" style="margin-top:8px">
+              Una copa con huecos NO es apta para el análisis. Desechar siempre.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FALLA 4: Espagueti -->
+      <div class="failure-card" id="f4" onclick="toggleFailure('f4')">
+        <div class="failure-svg-wrap">
+          <svg viewBox="0 0 220 130" width="200" height="120" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="112" width="200" height="8" rx="2" fill="#243447" stroke="#2e4158" stroke-width="0.5"/>
+            <path d="M60 110 Q90 80 70 60 Q50 40 80 30 Q120 15 140 40 Q160 60 130 80 Q110 95 90 110" fill="none" stroke="#e85d4a" stroke-width="2" opacity="0.7"/>
+            <path d="M80 110 Q60 85 90 65 Q120 45 150 70 Q170 90 140 110" fill="none" stroke="#e85d4a" stroke-width="1.5" opacity="0.5"/>
+            <path d="M100 108 Q85 88 100 70 Q115 52 145 65 Q160 75 155 95 Q150 108 120 110" fill="none" stroke="#f5a623" stroke-width="1.5" opacity="0.6"/>
+            <line x1="95" y1="55" x2="125" y2="75" stroke="#e85d4a" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+            <line x1="125" y1="55" x2="95" y2="75" stroke="#e85d4a" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+            <text font-family="'Segoe UI',sans-serif" font-size="11" fill="#f5887a" x="110" y="25" text-anchor="middle">Espagueti en el aire</text>
+            <text font-family="'Segoe UI',sans-serif" font-size="9" fill="#5a7290" x="110" y="40" text-anchor="middle">La pieza se desprendió y la impresora continuó</text>
+          </svg>
+        </div>
+        <div class="failure-info">
+          <div class="failure-name">ESPAGUETI — Pieza desprendida en vuelo</div>
+          <div class="failure-cause">Causa: mala adherencia a la lámina PEI | La IA de la P2S puede detectarlo y pausar automáticamente</div>
+          <div class="failure-toggle">▼ Ver solución</div>
+          <div class="failure-solution">
+            <div class="infobox infobox-ok" style="margin-bottom:8px">
+              🤖 La P2S puede detectar el espagueti con su cámara IA y <strong>pausar automáticamente</strong>.
+              Si la impresora se detuvo sola con un aviso en pantalla, es este sistema actuando correctamente.
+            </div>
+            <strong style="color:var(--white)">Acciones:</strong>
+            <ol style="padding-left:16px;margin-top:6px;line-height:2">
+              <li>Si la impresora no se pausó sola: <strong style="color:var(--red)">cancelar desde la pantalla inmediatamente</strong></li>
+              <li>Esperar que la boquilla enfríe (3–5 min) antes de retirar filamentos enredados</li>
+              <li>Retirar restos de plástico con pinzas — nunca con metales sobre la lámina PEI</li>
+              <li>Limpiar la lámina con alcohol y, si es necesario, aplicar pegamento de barra</li>
+              <li>Reiniciar la impresión desde cero</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- FALLA 5: Delaminación -->
+      <div class="failure-card" id="f5" onclick="toggleFailure('f5')">
+        <div class="failure-svg-wrap">
+          <svg viewBox="0 0 220 130" width="200" height="120" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="112" width="200" height="8" rx="2" fill="#243447" stroke="#2e4158" stroke-width="0.5"/>
+            <rect x="50" y="100" width="120" height="8" rx="1" fill="#243447" stroke="#2e4158" stroke-width="0.5"/>
+            <rect x="50" y="90" width="120" height="8" rx="1" fill="#243447" stroke="#2e4158" stroke-width="0.5"/>
+            <line x1="50" y1="82" x2="170" y2="82" stroke="#e85d4a" stroke-width="0.5" stroke-dasharray="3 2" opacity="0.7"/>
+            <line x1="50" y1="78" x2="170" y2="78" stroke="#e85d4a" stroke-width="0.5" stroke-dasharray="3 2" opacity="0.7"/>
+            <rect x="50" y="78" width="120" height="4" rx="0" fill="rgba(232,93,74,0.2)"/>
+            <rect x="50" y="65" width="120" height="8" rx="1" fill="#243447" stroke="#2e4158" stroke-width="0.5" opacity="0.6"/>
+            <rect x="50" y="53" width="120" height="8" rx="1" fill="#243447" stroke="#2e4158" stroke-width="0.5" opacity="0.5"/>
+            <rect x="50" y="41" width="120" height="8" rx="1" fill="#243447" stroke="#2e4158" stroke-width="0.5" opacity="0.4"/>
+            <line x1="175" y1="82" x2="185" y2="75" stroke="#e85d4a" stroke-width="1.5" opacity="0.8"/>
+            <line x1="175" y1="78" x2="185" y2="85" stroke="#e85d4a" stroke-width="1.5" opacity="0.8"/>
+            <text font-family="'Segoe UI',sans-serif" font-size="11" fill="#f5887a" x="110" y="22" text-anchor="middle">Capas separadas</text>
+            <text font-family="'Segoe UI',sans-serif" font-size="9" fill="#5a7290" x="110" y="36" text-anchor="middle">La pieza se lamina / abre en capas</text>
+          </svg>
+        </div>
+        <div class="failure-info">
+          <div class="failure-name">DELAMINACIÓN — Capas que se abren</div>
+          <div class="failure-cause">Causa: temperatura de boquilla muy baja o velocidad muy alta</div>
+          <div class="failure-toggle">▼ Ver solución</div>
+          <div class="failure-solution">
+            <strong style="color:var(--white)">Soluciones:</strong>
+            <ol style="padding-left:16px;margin-top:6px;line-height:2">
+              <li>Verificar que el material sea efectivamente PLA (no otro filamento)</li>
+              <li>Aumentar temperatura de boquilla en 5–10 °C — consultar al Ing. de Confiabilidad</li>
+              <li>Verificar que la puerta esté cerrada durante toda la impresión</li>
+              <li>Copa con capas abiertas NO es apta para el análisis — desechar</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- FALLA 6: Boquilla tapada -->
+      <div class="failure-card" id="f6" onclick="toggleFailure('f6')">
+        <div class="failure-svg-wrap">
+          <svg viewBox="0 0 220 130" width="200" height="120" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="112" width="200" height="8" rx="2" fill="#243447" stroke="#2e4158" stroke-width="0.5"/>
+            <rect x="80" y="25" width="60" height="35" rx="4" fill="#243447" stroke="#2e4158" stroke-width="1"/>
+            <polygon points="100,60 120,60 115,72 105,72" fill="#243447" stroke="#e85d4a" stroke-width="1.5"/>
+            <line x1="104" y1="64" x2="116" y2="68" stroke="#e85d4a" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="116" y1="64" x2="104" y2="68" stroke="#e85d4a" stroke-width="1.5" stroke-linecap="round"/>
+            <defs><marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#f5a623" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+            <line x1="140" y1="57" x2="180" y2="57" stroke="#f5a623" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#arr3)" opacity="0.6"/>
+            <text font-family="'Courier New',monospace" font-size="9" fill="#3a5070" x="110" y="100" text-anchor="middle">sin material</text>
+            <text font-family="'Segoe UI',sans-serif" font-size="11" fill="#f5887a" x="110" y="18" text-anchor="middle">Boquilla obstruida</text>
+          </svg>
+        </div>
+        <div class="failure-info">
+          <div class="failure-name">OBSTRUCCIÓN — Boquilla tapada</div>
+          <div class="failure-cause">Señal: cabezal se mueve pero no sale material | DynaSense puede detectarlo automáticamente</div>
+          <div class="failure-toggle">▼ Ver solución</div>
+          <div class="failure-solution">
+            <div class="infobox infobox-ok" style="margin-bottom:8px">
+              🤖 El sistema <strong>DynaSense</strong> monitorea el extrusor a 20.000 ciclos/segundo y puede
+              detectar el atasco antes de que sea visible. Si aparece aviso "filament clog" en pantalla,
+              sigue este procedimiento.
+            </div>
+            <strong style="color:var(--white)">Procedimiento Cold Pull (limpieza en frío):</strong>
+            <ol style="padding-left:16px;margin-top:6px;line-height:2">
+              <li>Desde el menú, calentar la boquilla a 200 °C</li>
+              <li>Empujar manualmente el filamento hasta que salga material limpio</li>
+              <li>Reducir temperatura a 90 °C (sin apagar calentador)</li>
+              <li>Al llegar a 90 °C, tirar del filamento hacia afuera con firmeza y rapidez</li>
+              <li>Repetir 2–3 veces hasta que el extremo del filamento salga limpio y cónico</li>
+              <li>La P2S tiene hotend de <strong>cambio rápido con un clip</strong> — si el cold pull no funciona, contactar al Ingeniero de Confiabilidad</li>
+            </ol>
+            <div class="infobox infobox-warn" style="margin-top:8px">
+              ⚠️ No insertar agujas metálicas por el exterior de la boquilla sin instrucción del Ingeniero de Confiabilidad.
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <h3>Tabla de diagnóstico rápido</h3>
+    <table>
+      <tr><th>¿Qué ves?</th><th>Falla probable</th><th>Sección</th></tr>
+      <tr><td>Esquinas levantadas de la lámina PEI</td><td>Warping</td><td>Falla 1</td></tr>
+      <tr><td>Hilos finos entre partes de la pieza</td><td>Stringing</td><td>Falla 2</td></tr>
+      <tr><td>Huecos o paredes delgadas en la pieza</td><td>Sub-extrusión</td><td>Falla 3</td></tr>
+      <tr><td>La pieza se cayó y hay plástico enredado</td><td>Espagueti</td><td>Falla 4</td></tr>
+      <tr><td>La pieza se abre en capas horizontales</td><td>Delaminación</td><td>Falla 5</td></tr>
+      <tr><td>El cabezal se mueve pero no sale material</td><td>Obstrucción</td><td>Falla 6</td></tr>
+    </table>
+  </section>
+
+  <!-- 04 MANTENIMIENTO -->
+  <section class="section" id="mantenimiento">
+    <div class="section-tag">Sección 04</div>
+    <h2>Mantenimiento periódico</h2>
+    <p class="subtitle">Rutinas de cuidado para mantener la impresora en óptimas condiciones.</p>
+
+    <div class="infobox infobox-info">
+      <span class="infobox-icon">📅</span>
+      El mantenimiento preventivo es lo que más influye en la calidad de impresión.
+      Un laboratorio que sigue las rutinas tiene menos del 5% de fallos por impresión.
+    </div>
+
+    <h3>Después de cada sesión de impresión</h3>
+    <ul class="checklist" id="post-maint">
+      <li><input type="checkbox" id="m1"><label for="m1">Retirar cualquier resto de filamento o plástico del interior de la impresora</label></li>
+      <li><input type="checkbox" id="m2"><label for="m2">Limpiar la lámina PEI con alcohol y reinstalar correctamente alineada con la ranura guía</label></li>
+      <li><input type="checkbox" id="m3"><label for="m3">Verificar que el filamento del AMS esté bien tensionado y la tapa cerrada</label></li>
+      <li><input type="checkbox" id="m4"><label for="m4">Dejar la puerta de la impresora cerrada para proteger del polvo</label></li>
+    </ul>
+
+    <h3>Cada semana (o cada 20 horas de impresión)</h3>
+    <ul class="checklist" id="weekly-maint">
+      <li><input type="checkbox" id="w1"><label for="w1">Limpiar interior de la carcasa con paño seco (quitar polvo y restos de PLA)</label></li>
+      <li><input type="checkbox" id="w2"><label for="w2">Revisar que los ejes de movimiento (varillas) no tengan acumulación de polvo blanco</label></li>
+      <li><input type="checkbox" id="w3"><label for="w3">Verificar que las guías del cabezal se muevan suavemente (sin atasco ni ruido)</label></li>
+      <li><input type="checkbox" id="w4"><label for="w4">Revisar estado del filamento en el AMS: sin humedad, sin enredos, sin cortes</label></li>
+      <li><input type="checkbox" id="w5"><label for="w5">Verificar que el tubo guía entre AMS 2 Pro e impresora no esté doblado ni pinzado</label></li>
+    </ul>
+
+    <h3>Cada mes (o cada 100 horas de impresión)</h3>
+    <ul class="checklist" id="monthly-maint">
+      <li><input type="checkbox" id="mo1"><label for="mo1">Lubricar los ejes de movimiento con aceite de máquina (una gota por eje)</label></li>
+      <li><input type="checkbox" id="mo2"><label for="mo2">Revisar estado de la lámina PEI (si tiene rayones profundos o zonas que no adhieren bien, reemplazar)</label></li>
+      <li><input type="checkbox" id="mo3"><label for="mo3">Verificar el estado del ventilador del cabezal (debe rotar libremente, sin ruido raro)</label></li>
+      <li><input type="checkbox" id="mo4"><label for="mo4">Realizar calibración manual de cama desde el menú si las piezas muestran primera capa irregular</label></li>
+      <li><input type="checkbox" id="mo5"><label for="mo5">Revisar tensión de las correas (deben estar tensas pero no excesivamente)</label></li>
+      <li><input type="checkbox" id="mo6"><label for="mo6">Inspeccionar el hotend de cambio rápido: verificar que el clip de retención esté bien asegurado</label></li>
+    </ul>
+
+    <h3>Cuidado del filamento PLA</h3>
+    <div class="card card-amber">
+      <div class="card-title">⚠️ El PLA absorbe humedad — esto arruina las impresiones</div>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:8px">
+        Si el filamento absorbió humedad, durante la impresión escucharás
+        <strong style="color:var(--white)">chasquidos o burbujas</strong> y la pieza tendrá superficie áspera.
+      </p>
+      <table style="font-size:12px">
+        <tr><th>Condición</th><th>Solución</th></tr>
+        <tr><td>Bobina en AMS sin usar &lt; 1 semana</td><td>El AMS 2 Pro protege el filamento — verificar que la tapa esté cerrada</td></tr>
+        <tr><td>Bobina húmeda (chasquidos al imprimir)</td><td>Secar en horno a 50 °C durante 4–6 horas o usar función de secado del AMS 2 Pro</td></tr>
+        <tr><td>PLA con más de 6 meses de almacenaje</td><td>Evaluar reemplazar la bobina — consultar al Ing. de Confiabilidad</td></tr>
+      </table>
+    </div>
+
+    <h3>Lubricación de ejes (mensual)</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <div class="step-title">Apagar la impresora</div>
+          <div class="step-desc">Siempre lubricar con la impresora apagada y desenchufada.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <div class="step-title">Aplicar aceite de máquina</div>
+          <div class="step-desc">Una gota pequeña de aceite de máquina mineral liviano en cada varilla de movimiento. Deslizar el cabezal manualmente para distribuir el aceite por todo el recorrido.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <div class="step-title">Limpiar exceso</div>
+          <div class="step-desc">Retirar el exceso con un paño seco. El aceite no debe gotear hacia la cama ni la lámina PEI.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="infobox infobox-danger">
+      <span class="infobox-icon">🚫</span>
+      <strong>Nunca uses:</strong> WD-40 (no es lubricante de largo plazo), aceite de cocina, vaselina espesa,
+      ni lubricante de silicona en los ejes lineales. Usar solo aceite de máquina mineral liviano o grasa PTFE.
+    </div>
+  </section>
+
+  <!-- 05 REFERENCIA RÁPIDA -->
+  <section class="section" id="referencia">
+    <div class="section-tag">Sección 05</div>
+    <h2>Referencia rápida</h2>
+    <p class="subtitle">Todo lo que necesitas saber en una sola pantalla.</p>
+
+    <h3>Parámetros de impresión — Copa R4 RotrOil en P2S</h3>
+    <div class="qref-grid">
+      <div class="qref-item">
+        <div class="qref-label">Material</div>
+        <div class="qref-val">PLA</div>
+        <div class="qref-sub">Polylactic Acid — estándar del laboratorio</div>
+      </div>
+      <div class="qref-item">
+        <div class="qref-label">Temperatura boquilla</div>
+        <div class="qref-val">210 °C</div>
+        <div class="qref-sub">Rango: 200–220 °C</div>
+      </div>
+      <div class="qref-item">
+        <div class="qref-label">Temperatura cama</div>
+        <div class="qref-val">55 °C</div>
+        <div class="qref-sub">Rango: 50–65 °C</div>
+      </div>
+      <div class="qref-item">
+        <div class="qref-label">Velocidad</div>
+        <div class="qref-val">50 mm/s</div>
+        <div class="qref-sub">Ya configurado en perfil</div>
+      </div>
+      <div class="qref-item">
+        <div class="qref-label">Altura de capa</div>
+        <div class="qref-val">0.20 mm</div>
+        <div class="qref-sub">Estándar para PLA</div>
+      </div>
+      <div class="qref-item">
+        <div class="qref-label">Tiempo estimado</div>
+        <div class="qref-val">~50 min</div>
+        <div class="qref-sub">Por copa individual</div>
+      </div>
+      <div class="qref-item">
+        <div class="qref-label">Consumo aprox.</div>
+        <div class="qref-val">~18 g</div>
+        <div class="qref-sub">Filamento PLA por copa</div>
+      </div>
+      <div class="qref-item">
+        <div class="qref-label">Archivo base</div>
+        <div class="qref-val" style="font-size:10px;word-break:break-all">Rotroil_vaso_muestra_v1.5mm</div>
+        <div class="qref-sub">Usar versión más reciente del pendrive</div>
+      </div>
+    </div>
+
+    <h3>Contactos y escalada</h3>
+    <table>
+      <tr><th>Situación</th><th>A quién contactar</th></tr>
+      <tr><td>Fallas cubiertas en este manual (Sección 03)</td><td>Resolver con este manual directamente</td></tr>
+      <tr><td>LED rojo parpadeando / Error mecánico no resuelto</td><td><strong style="color:var(--amber)">Ingeniero de Confiabilidad</strong></td></tr>
+      <tr><td>Boquilla tapada sin resolver con Cold Pull</td><td><strong style="color:var(--amber)">Ingeniero de Confiabilidad</strong></td></tr>
+      <tr><td>Actualizar o modificar el modelo 3D de la copa</td><td><strong style="color:var(--amber)">Ingeniero de Confiabilidad</strong></td></tr>
+      <tr><td>Compra de filamento PLA o repuestos</td><td><strong style="color:var(--amber)">Ingeniero de Confiabilidad</strong></td></tr>
+      <tr><td>Actualización de firmware de la impresora</td><td><strong style="color:var(--amber)">Ingeniero de Confiabilidad</strong></td></tr>
+      <tr><td>Archivo de impresión desactualizado o con problemas</td><td><strong style="color:var(--amber)">Ingeniero de Confiabilidad</strong></td></tr>
+    </table>
+
+    <h3>Señales de alarma — Detener impresión inmediatamente si...</h3>
+    <div style="display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px">
+      <div class="infobox infobox-danger"><span class="infobox-icon">🛑</span>Ves humo o notas olor a quemado dentro de la impresora</div>
+      <div class="infobox infobox-danger"><span class="infobox-icon">🛑</span>El cabezal golpea repetidamente en una misma posición</div>
+      <div class="infobox infobox-danger"><span class="infobox-icon">🛑</span>La pantalla muestra error de temperatura que no baja sola</div>
+      <div class="infobox infobox-danger"><span class="infobox-icon">🛑</span>La impresión cae de la cama y el cabezal arrastra la pieza</div>
+    </div>
+
+    <h3>Checklist pre-impresión (imprimible)</h3>
+    <div class="card" style="border:1px dashed var(--border)">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;color:var(--text2)">
+        <div>☐ LED verde o pantalla en reposo</div>
+        <div>☐ Bobina PLA cargada en AMS ranura 1</div>
+        <div>☐ Lámina PEI limpia con alcohol isopropílico</div>
+        <div>☐ Lámina PEI bien instalada y alineada</div>
+        <div>☐ Puerta de la impresora cerrada</div>
+        <div>☐ Sin restos de impresiones anteriores</div>
+        <div>☐ Archivo correcto visible en pantalla</div>
+        <div>☐ Tubo AMS sin dobleces ni pinzamientos</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.currentTarget.classList.add('active');
+    document.getElementById('main').scrollTo(0, 0);
+  }
+
+  function toggleFailure(id) {
+    const card = document.getElementById(id);
+    const isExpanded = card.classList.contains('expanded');
+    document.querySelectorAll('.failure-card').forEach(c => {
+      c.classList.remove('expanded');
+      const t = c.querySelector('.failure-toggle');
+      if (t) t.textContent = '▼ Ver solución';
+    });
+    if (!isExpanded) {
+      card.classList.add('expanded');
+      const t = card.querySelector('.failure-toggle');
+      if (t) t.textContent = '▲ Cerrar';
+    }
+  }
+</script>
+</body>
+</html>
